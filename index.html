@@ -3,441 +3,254 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ድክመቴ ነሽ — For My Love</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <title>ድክመቴ ነሽ</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      min-height: 100vh;
-      background:
-        radial-gradient(circle at 20% 10%, rgba(244, 63, 94, 0.25), transparent 42%),
-        radial-gradient(circle at 85% 25%, rgba(251, 113, 133, 0.22), transparent 45%),
-        linear-gradient(170deg, #160912 0%, #240c1b 52%, #13070f 100%);
-      font-family: "Noto Sans Ethiopic", system-ui, -apple-system, sans-serif;
-      color: #fff5f7;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 22px 16px;
-      overflow-x: hidden;
-      position: relative;
+    :root {
+      --bg1: #2a0a16;
+      --bg2: #12040a;
+      --card: rgba(38, 10, 22, 0.86);
+      --accent: #ff3b77;
+      --accent2: #ff9a5a;
+      --text: #fff5f8;
+      --muted: #f2c7d4;
     }
 
-    .wrap {
-      width: 100%;
-      max-width: 430px;
-      position: relative;
-      z-index: 2;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100dvh;
+      font-family: system-ui, -apple-system, "Noto Sans Ethiopic", sans-serif;
+      background: radial-gradient(circle at top, #54122b 0%, var(--bg1) 45%, var(--bg2) 100%);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      overflow-x: hidden;
     }
 
     .card {
-      background: linear-gradient(180deg, rgba(44, 15, 32, 0.92), rgba(26, 9, 20, 0.95));
-      border: 1px solid rgba(251, 113, 133, 0.28);
-      border-radius: 30px;
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 28px;
       padding: 28px 22px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
       text-align: center;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
       backdrop-filter: blur(12px);
-      position: relative;
     }
 
     .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      color: #fda4af;
-      background: rgba(244, 63, 94, 0.14);
-      border: 1px solid rgba(251, 113, 133, 0.28);
-      padding: 5px 12px;
+      display: inline-block;
+      font-size: 13px;
+      padding: 6px 14px;
       border-radius: 999px;
+      background: rgba(255, 59, 119, 0.18);
+      border: 1px solid rgba(255, 154, 90, 0.35);
       margin-bottom: 18px;
     }
 
-    .stage {
-      position: relative;
-      width: 248px;
-      height: 248px;
+    .avatar-ring {
+      width: 196px;
+      height: 196px;
       margin: 0 auto 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .ring-wrap {
-      width: 214px;
-      height: 214px;
       padding: 6px;
       border-radius: 50%;
-      background: conic-gradient(from 0deg, #fb7185, #f43f5e, #f59e0b, #ec4899, #fb7185);
-      box-shadow: 0 0 36px rgba(244, 63, 94, 0.42);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      z-index: 2;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 12px 32px rgba(255, 59, 119, 0.35);
     }
 
-    .photo-circle {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      overflow: hidden;
-      background: #2b1020;
-      border: 3px solid #1b0a14;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
-
-    .photo-circle img {
+    .avatar-ring img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      border-radius: 50%;
       display: block;
-      animation: kenburns 7.5s ease-in-out infinite alternate;
-      transform-origin: center;
-    }
-
-    @keyframes kenburns {
-      0% { transform: scale(1); }
-      100% { transform: scale(1.16); }
-    }
-
-    .photo-empty {
-      padding: 16px;
-      font-size: 12px;
-      line-height: 1.55;
-      color: #fecdd3;
-    }
-
-    .dove {
-      position: absolute;
-      font-size: 24px;
-      pointer-events: none;
-      z-index: 4;
-      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
-    }
-
-    .dove.d1 {
-      top: -6px;
-      left: 6px;
-      animation: orbit1 6.5s ease-in-out infinite;
-    }
-
-    .dove.d2 {
-      top: 12px;
-      right: -4px;
-      animation: orbit2 7.5s ease-in-out infinite;
-    }
-
-    .dove.d3 {
-      bottom: 4px;
-      left: 50%;
-      animation: orbit3 8.2s ease-in-out infinite;
-    }
-
-    @keyframes orbit1 {
-      0%, 100% { transform: translate(0px, 0px) rotate(-10deg) scale(1); }
-      50% { transform: translate(26px, -16px) rotate(12deg) scale(1.12); }
-    }
-
-    @keyframes orbit2 {
-      0%, 100% { transform: translate(0px, 0px) rotate(14deg) scale(1); }
-      50% { transform: translate(-28px, 18px) rotate(-14deg) scale(1.1); }
-    }
-
-    @keyframes orbit3 {
-      0%, 100% { transform: translate(-50%, 0px) rotate(0deg) scale(0.95); }
-      50% { transform: translate(-50%, -18px) rotate(18deg) scale(1.12); }
+      background: #1c0710;
     }
 
     h1 {
-      font-size: 31px;
-      font-weight: 800;
+      font-size: 32px;
       line-height: 1.25;
-      color: #ffd6e0;
-      text-shadow: 0 4px 20px rgba(244, 63, 94, 0.45);
       margin-bottom: 10px;
+      letter-spacing: 0.3px;
     }
 
-    .subtitle {
+    .message {
       font-size: 15px;
-      line-height: 1.75;
-      color: #f9d8e2;
-      margin-bottom: 20px;
+      line-height: 1.65;
+      color: var(--muted);
+      margin-bottom: 22px;
     }
 
     .player {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(251, 113, 133, 0.25);
-      border-radius: 20px;
-      padding: 12px 14px;
       display: flex;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 12px 14px;
       text-align: left;
     }
 
     .play-btn {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
       border: none;
-      background: linear-gradient(135deg, #fb7185, #e11d48);
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
       color: #fff;
       font-size: 18px;
-      font-weight: 700;
       cursor: pointer;
-      flex-shrink: 0;
-      box-shadow: 0 8px 20px rgba(225, 29, 72, 0.45);
+      display: grid;
+      place-items: center;
     }
 
-    .track-meta {
-      flex: 1;
+    .track-info {
       min-width: 0;
+      flex: 1;
     }
 
     .track-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: #ffe4e6;
+      font-size: 14px;
+      font-weight: 600;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .bars {
-      display: flex;
-      align-items: flex-end;
-      gap: 3px;
-      height: 18px;
-      margin-top: 6px;
-    }
-
-    .bars span {
-      width: 3px;
-      height: 6px;
-      border-radius: 999px;
-      background: #fb7185;
-      opacity: 0.55;
-      transition: height 0.2s ease;
-    }
-
-    .playing .bars span {
-      opacity: 1;
-      animation: eq 0.85s ease-in-out infinite;
-    }
-    .playing .bars span:nth-child(2) { animation-delay: 0.12s; }
-    .playing .bars span:nth-child(3) { animation-delay: 0.24s; }
-    .playing .bars span:nth-child(4) { animation-delay: 0.36s; }
-    .playing .bars span:nth-child(5) { animation-delay: 0.18s; }
-    .playing .bars span:nth-child(6) { animation-delay: 0.3s; }
-
-    @keyframes eq {
-      0%, 100% { height: 5px; }
-      50% { height: 18px; }
-    }
-
-    .actions {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    .btn, label.btn {
-      font-family: "Noto Sans Ethiopic", system-ui, sans-serif;
-      border-radius: 999px;
-      padding: 10px 16px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      border: 1px solid rgba(251, 113, 133, 0.4);
-      background: rgba(255, 255, 255, 0.08);
-      color: #ffe4e6;
-      text-decoration: none;
-    }
-
-    .btn.primary {
-      background: linear-gradient(135deg, #e11d48, #be123c);
-      border-color: transparent;
-      color: #fff;
-    }
-
-    input[type="file"] { display: none; }
-
-    .status {
-      margin-top: 12px;
+    .track-status {
       font-size: 12px;
-      color: #fda4af;
-      min-height: 18px;
+      color: var(--muted);
+      margin-top: 2px;
     }
 
-    .petal {
+    .tap-overlay {
       position: fixed;
-      top: -36px;
-      pointer-events: none;
-      z-index: 1;
-      animation: drift linear forwards;
+      inset: 0;
+      background: rgba(14, 3, 9, 0.72);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      z-index: 20;
+      transition: opacity 0.25s ease;
     }
 
-    @keyframes drift {
-      to {
-        transform: translateY(112vh) rotate(320deg);
-        opacity: 0.85;
-      }
+    .tap-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .tap-box {
+      background: #2b0b18;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 24px;
+      padding: 26px 24px;
+      text-align: center;
+      max-width: 320px;
+    }
+
+    .tap-box button {
+      margin-top: 16px;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 24px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="card">
-      <div class="badge">🕊️ ለአንቺ ብቻ • ❤️</div>
-
-      <div class="stage">
-        <div class="dove d1" aria-hidden="true">🕊️</div>
-        <div class="dove d2" aria-hidden="true">🕊️</div>
-        <div class="dove d3" aria-hidden="true">🕊️</div>
-
-        <div class="ring-wrap">
-          <div class="photo-circle">
-            <img id="lovePhoto" alt="Our Photo" style="display: none;" />
-            <div class="photo-empty" id="photoEmpty">
-              ከታች <b>ፎቶ ምረጥ</b> በመጫን ፎቶዎን ያስገቡ።
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <h1>ድክመቴ ነሽ</h1>
-      <p class="subtitle">
-        ሁልጊዜ በልቤ ውስጥ ነሽ:: የህይወቴ ውብ ስጦታ አንቺ ነሽ:: 🌹💖
+  <div class="tap-overlay" id="tapOverlay">
+    <div class="tap-box">
+      <div style="font-size: 18px; font-weight: 700;">ድክመቴ ነሽ</div>
+      <p style="font-size: 14px; color: var(--muted); margin-top: 8px;">
+        ገጹንና ሙዚቃውን ለማስጀመር ይንኩ
       </p>
-
-      <div class="player" id="playerBox">
-        <button class="play-btn" id="musicBtn" type="button" aria-label="Play music">▶</button>
-        <div class="track-meta">
-          <div class="track-title" id="trackTitle">ሙዚቃ ምረጥ (MP3 / Audio)</div>
-          <div class="bars" aria-hidden="true">
-            <span></span><span></span><span></span><span></span><span></span><span></span>
-          </div>
-        </div>
-      </div>
-
-      <div class="actions">
-        <label class="btn" for="photoInput">🖼️ ፎቶ ምረጥ</label>
-        <input type="file" id="photoInput" accept="image/*" />
-
-        <label class="btn" for="musicInput">🎵 ሙዚቃ ምረጥ</label>
-        <input type="file" id="musicInput" accept="audio/*" />
-
-        <button class="btn primary" id="copyBtn" type="button">📋 ሊንክ ቅዳ</button>
-      </div>
-
-      <div class="status" id="statusText">ፎቶ እና ሙዚቃ በቀጥታ ከስልክዎ ይምረጡ</div>
+      <button type="button" id="enterBtn">ክፈት &amp; አጫውት</button>
     </div>
   </div>
 
-  <audio id="bgAudio" loop preload="auto"></audio>
+  <main class="card">
+    <div class="badge">🕊️ ለአንቺ ብቻ • ❤️</div>
+
+    <div class="avatar-ring">
+      <!-- በGitHub repo ውስጥ ያለውን የፎቶ ስም እዚህ አስተካክል -->
+      <img src="./photo.jpg" alt="ድክመቴ ነሽ" />
+    </div>
+
+    <h1>ድክመቴ ነሽ</h1>
+    <p class="message">
+      ሁልጊዜ በልቤ ውስጥ ነሽ:: የህይወቴ ውብ ስጦታ አንቺ ነሽ:: 🌹
+    </p>
+
+    <div class="player">
+      <button class="play-btn" id="playBtn" type="button" aria-label="Play or Pause">▶</button>
+      <div class="track-info">
+        <div class="track-title">ድክመቴ ነሽ — ሙዚቃ</div>
+        <div class="track-status" id="statusText">ለማጫወት ይንኩ...</div>
+      </div>
+    </div>
+
+    <!-- በGitHub repo ውስጥ ያለውን የሙዚቃ ስም እዚህ አስተካክል -->
+    <audio id="bgAudio" src="./song.mp3" preload="auto" loop playsinline></audio>
+  </main>
 
   <script>
-    const lovePhoto = document.getElementById("lovePhoto");
-    const photoEmpty = document.getElementById("photoEmpty");
-    const photoInput = document.getElementById("photoInput");
-
     const audio = document.getElementById("bgAudio");
-    const musicInput = document.getElementById("musicInput");
-    const musicBtn = document.getElementById("musicBtn");
-    const playerBox = document.getElementById("playerBox");
-    const trackTitle = document.getElementById("trackTitle");
+    const playBtn = document.getElementById("playBtn");
     const statusText = document.getElementById("statusText");
+    const overlay = document.getElementById("tapOverlay");
+    const enterBtn = document.getElementById("enterBtn");
 
-    let playing = false;
-    let currentPhotoUrl = null;
-    let currentAudioUrl = null;
+    function updateUI(playing) {
+      playBtn.textContent = playing ? "❚❚" : "▶";
+      statusText.textContent = playing ? "ሙዚቃ እየተጫወተ ነው..." : "ተቋርጧል — ለመቀጠል ይንኩ";
+    }
 
-    photoInput.addEventListener("change", (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      if (currentPhotoUrl) URL.revokeObjectURL(currentPhotoUrl);
-      currentPhotoUrl = URL.createObjectURL(file);
-      lovePhoto.src = currentPhotoUrl;
-      lovePhoto.style.display = "block";
-      photoEmpty.style.display = "none";
-      statusText.textContent = "ፎቶ ተመርጧል: " + file.name;
-    });
-
-    musicInput.addEventListener("change", async (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      if (currentAudioUrl) URL.revokeObjectURL(currentAudioUrl);
-      currentAudioUrl = URL.createObjectURL(file);
-      audio.src = currentAudioUrl;
-      trackTitle.textContent = file.name;
+    async function startPlayback() {
       try {
         await audio.play();
-        musicBtn.textContent = "❚❚";
-        playerBox.classList.add("playing");
-        statusText.textContent = "ሙዚቃ እየተጫወተ ነው...";
-        playing = true;
-      } catch {
-        statusText.textContent = "ሙዚቃው ተጭኗል — ▶ ን ይጫኑ።";
+        updateUI(true);
+        overlay.classList.add("hidden");
+      } catch (err) {
+        updateUI(false);
+        overlay.classList.add("hidden");
       }
-    });
+    }
 
-    musicBtn.addEventListener("click", async () => {
-      if (!audio.src) {
-        musicInput.click();
-        return;
-      }
+    window.addEventListener("DOMContentLoaded", async () => {
       try {
-        if (!playing) {
-          await audio.play();
-          musicBtn.textContent = "❚❚";
-          playerBox.classList.add("playing");
-          statusText.textContent = "ሙዚቃ እየተጫወተ ነው...";
-          playing = true;
-        } else {
-          audio.pause();
-          musicBtn.textContent = "▶";
-          playerBox.classList.remove("playing");
-          statusText.textContent = "ሙዚቃ ቆሟል";
-          playing = false;
-        }
+        await audio.play();
+        updateUI(true);
+        overlay.classList.add("hidden");
       } catch {
-        statusText.textContent = "ሙዚቃውን ማጫወት አልተቻለም።";
+        updateUI(false);
       }
     });
 
-    const copyBtn = document.getElementById("copyBtn");
-    copyBtn.addEventListener("click", async () => {
-      const url = window.location.href;
-      try {
-        await navigator.clipboard.writeText(url);
-        copyBtn.textContent = "✅ ተቀድቷል";
-        setTimeout(() => (copyBtn.textContent = "📋 ሊንክ ቅዳ"), 1500);
-      } catch {
-        statusText.textContent = "ሊንክ: " + url;
-      }
+    enterBtn.addEventListener("click", startPlayback);
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) startPlayback();
     });
 
-    const glyphs = ["🕊️", "🌹", "❤️", "✨", "💖"];
-    setInterval(() => {
-      const el = document.createElement("div");
-      el.className = "petal";
-      el.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
-      el.style.left = Math.random() * 100 + "vw";
-      el.style.fontSize = (15 + Math.random() * 14) + "px";
-      const dur = 5 + Math.random() * 4;
-      el.style.animationDuration = dur + "s";
-      document.body.appendChild(el);
-      setTimeout(() => el.remove(), dur * 1000);
-    }, 650);
+    playBtn.addEventListener("click", async () => {
+      if (audio.paused) {
+        await startPlayback();
+      } else {
+        audio.pause();
+        updateUI(false);
+      }
+    });
   </script>
 </body>
 </html>
